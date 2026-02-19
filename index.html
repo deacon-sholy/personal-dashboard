@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSB ICT Solutions | Digital Excellence</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f1629 100%);
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    body::before {
+        content: '';
+        position: fixed;
+        top: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(76, 255, 97, 0.05) 1px, transparent 1px);
+        background-size: 50px 50px;
+        pointer-events: none;
+        animation: gridMove 20s linear infinite;
+    }
+
+    @keyframes gridMove {
+        0% {
+            transform: translate(0, 0);
+        }
+        100% {
+            transform: translate(50px, 50px);
+        }
+    }
+
+    .container {
+        text-align: center;
+        background: rgba(15, 25, 45, 0.75);
+        padding: 60px 40px;
+        border-radius: 25px;
+        backdrop-filter: blur(20px);
+        width: 100%;
+        max-width: 800px;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 
+                    inset 0 1px 0 rgba(76, 255, 97, 0.2);
+        border: 1px solid rgba(76, 255, 97, 0.2);
+        position: relative;
+        z-index: 10;
+    }
+
+    .logo {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 30px;
+        position: relative;
+    }
+
+    .logo svg {
+        width: 100%;
+        height: 100%;
+        filter: drop-shadow(0 0 15px rgba(76, 255, 97, 0.3));
+    }
+
+    h1 {
+        font-size: 42px;
+        margin-bottom: 10px;
+        font-weight: 700;
+        background: linear-gradient(135deg, #4CFF61, #FF9500);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    h2 {
+        font-size: 16px;
+        font-weight: 400;
+        margin-bottom: 35px;
+        color: #b0b5c1;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+    }
+
+    .subtitle {
+        font-size: 15px;
+        color: #a0a5b5;
+        margin-bottom: 30px;
+        line-height: 1.6;
+    }
+
+    .links {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .links a {
+        text-decoration: none;
+        padding: 13px 20px;
+        background: rgba(76, 255, 97, 0.1);
+        color: #4CFF61;
+        border: 2px solid #4CFF61;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .links a::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+        transition: left 0.5s ease;
+    }
+
+    .links a:hover {
+        background: #4CFF61;
+        color: #0a0e27;
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 10px 30px rgba(76, 255, 97, 0.3);
+        border-color: #4CFF61;
+    }
+
+    .links a:hover::before {
+        left: 100%;
+    }
+
+    .accent-btn {
+        background: linear-gradient(135deg, #FF9500, #FF7500) !important;
+        color: white !important;
+        border-color: #FF9500 !important;
+    }
+
+    .accent-btn:hover {
+        background: linear-gradient(135deg, #FF7500, #FF5500) !important;
+        box-shadow: 0 10px 30px rgba(255, 149, 0, 0.4) !important;
+    }
+
+    .quote {
+        margin-top: 40px;
+        font-size: 14px;
+        color: #7a8092;
+        font-style: italic;
+        padding-top: 20px;
+        border-top: 1px solid rgba(76, 255, 97, 0.1);
+    }
+
+    .divider {
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #4CFF61, transparent);
+        margin: 30px 0;
+    }
+
+    .clock {
+        font-size: 52px;
+        font-weight: 700;
+        color: #4CFF61;
+        margin-bottom: 20px;
+        font-family: 'Courier New', monospace;
+        text-shadow: 0 0 20px rgba(76, 255, 97, 0.5);
+        letter-spacing: 2px;
+    }
+
+    .clock-date {
+        font-size: 13px;
+        color: #b0b5c1;
+        margin-bottom: 20px;
+        letter-spacing: 1px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="clock" id="clock">00:00:00</div>
+    <div class="clock-date" id="date">Loading...</div>
+    
+    <div class="logo">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- Monitor frame -->
+            <rect x="40" y="30" width="120" height="85" fill="none" stroke="#4CFF61" stroke-width="8" rx="8"/>
+            <rect x="50" y="40" width="100" height="65" fill="rgba(76, 255, 97, 0.05)" rx="4"/>
+            
+            <!-- Monitor stand -->
+            <rect x="85" y="120" width="30" height="15" fill="#4CFF61" rx="3"/>
+            <rect x="78" y="135" width="44" height="8" fill="#4CFF61" rx="2"/>
+            
+            <!-- Circuit lines -->
+            <path d="M 100 70 Q 130 50 145 45" stroke="#4CFF61" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M 100 70 Q 120 45 140 30" stroke="#4CFF61" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M 100 70 Q 135 75 155 85" stroke="#4CFF61" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M 100 70 Q 145 65 160 50" stroke="#4CFF61" stroke-width="3" fill="none" stroke-linecap="round"/>
+            
+            <!-- Connection dots -->
+            <circle cx="145" cy="45" r="5" fill="#4CFF61"/>
+            <circle cx="140" cy="30" r="5" fill="#4CFF61"/>
+            <circle cx="155" cy="85" r="5" fill="#4CFF61"/>
+            <circle cx="160" cy="50" r="5" fill="#4CFF61"/>
+            
+            <!-- Center accent dot -->
+            <circle cx="110" cy="75" r="7" fill="#FF9500" filter="drop-shadow(0 0 8px #FF9500)"/>
+        </svg>
+    </div>
+
+    <h1>SSB ICT SOLUTIONS</h1>
+    <h2>Digital Excellence</h2>
+    
+    <div class="subtitle">
+        Transforming ideas into powerful digital solutions
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="links">
+        <a href="https://www.facebook.com/ssbictsolutions" target="_blank">Facebook</a>
+        <a href="https://x.com/Sholy9ja" target="_blank">X (Twitter)</a>
+        <a href="https://github.com/deacon-sholy" target="_blank">GitHub</a>
+        <a href="https://samuelshola.netlify.app" target="_blank">Website</a>
+        <a href="mailto:ssbictsolutions@gmail.com">Email</a>
+        <a href="https://wa.me/+2347034937176" class="accent-btn">Contact</a>
+    </div>
+
+    <div class="quote">
+        "Building brands. Writing code. Driving results."
+    </div>
+</div>
+
+<script>
+    function updateClock() {
+        const now = new Date();
+        
+        // Update time
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const seconds = String(now.getSeconds()).padStart(2, '0');
+        
+        document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
+        
+        // Update date
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        const dateString = now.toLocaleDateString('en-US', options);
+        document.getElementById('date').textContent = dateString.toUpperCase();
+    }
+    
+    // Update clock immediately and then every second
+    updateClock();
+    setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>
